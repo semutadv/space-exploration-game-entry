@@ -7,43 +7,78 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app"></div>
-<div id="vignette"></div>
-<div id="labels"></div>
+<div id="app">
+  <div id="viewport"></div>
 
-<section class="panel" id="ship-panel">
-  <h1>STARCHART</h1>
-  <p class="sub">SURVEY SHIP <em>KESTREL</em> · VESPER REACH</p>
-  <div class="res"><span class="dot dot-data"></span><span class="res-name">DATA</span><b id="res-data">0</b></div>
-  <div class="res"><span class="dot dot-alloys"></span><span class="res-name">ALLOYS</span><b id="res-alloys">0</b></div>
-  <div class="res res-fuel"><span class="dot dot-fuel"></span><span class="res-name">FUEL</span>
-    <span class="fuelbar"><span id="fuel-fill"></span></span><b id="res-fuel">100</b>
+  <header id="title-block">
+    <h1 id="game-title">STARCHART</h1>
+    <p id="game-subtitle">The Kestrel Survey of the Vesper Reach</p>
+  </header>
+
+  <section id="resource-bar" aria-label="Ship resources">
+    <div class="resource" id="resource-data">
+      <span class="resource-dot dot-data"></span>
+      <span class="resource-name">DATA</span>
+      <span class="resource-value" id="data-value">0</span>
+    </div>
+    <div class="resource" id="resource-alloys">
+      <span class="resource-dot dot-alloys"></span>
+      <span class="resource-name">ALLOYS</span>
+      <span class="resource-value" id="alloys-value">0</span>
+    </div>
+    <div class="resource" id="resource-fuel">
+      <span class="resource-dot dot-fuel"></span>
+      <span class="resource-name">FUEL</span>
+      <span class="resource-value" id="fuel-value">100</span>
+      <span id="fuel-track"><span id="fuel-fill"></span></span>
+    </div>
+    <div class="resource" id="resource-sites">
+      <span class="resource-name">SITES CHARTED</span>
+      <span class="resource-value" id="sites-value">0/8</span>
+    </div>
+  </section>
+
+  <aside id="discovery-panel">
+    <h2 id="discovery-heading">DISCOVERY LOG</h2>
+    <ul id="discovery-log"></ul>
+    <p id="discovery-empty">No worlds charted yet. Fly close to a world and press E to scan it.</p>
+  </aside>
+
+  <div id="minimap-block">
+    <canvas id="minimap" width="196" height="196"></canvas>
+    <p id="nearest-readout">NEAREST — · RANGE — · UNCHARTED</p>
   </div>
-  <p class="status" id="status-line">VEL 0.0 · DRIFT CALM</p>
-  <p class="status target-line" id="target-line">NEAREST WORLD —</p>
-  <p class="hint">W A S D — FLY · E — SCAN · DRAG — ORBIT CAMERA · WHEEL — ZOOM</p>
-</section>
 
-<section class="panel" id="sys-panel">
-  <h2>SITES CHARTED <b id="sites-count">0 / 8</b></h2>
-  <canvas id="minimap" width="196" height="196"></canvas>
-  <p class="caption">VESPER REACH — SYSTEM MAP</p>
-</section>
+  <div id="toast" class="hidden">
+    <p id="toast-text"></p>
+  </div>
 
-<section class="panel" id="log-panel">
-  <h2>DISCOVERY LOG</h2>
-  <ul id="log"></ul>
-  <p class="log-empty" id="log-empty">No sites charted yet. Fly to a world and scan it.</p>
-</section>
+  <div id="prompt" class="hidden">
+    <p id="prompt-text">E — SCAN</p>
+    <div id="scan-track" class="hidden"><div id="scan-fill"></div></div>
+  </div>
 
-<div id="prompt" class="hidden">
-  <span class="key">E</span><span id="prompt-text">SCAN</span>
-  <span id="scanbar"><span id="scanfill"></span></span>
-</div>
+  <div id="banner" class="hidden">
+    <h2 id="banner-title">SYSTEM CHARTED</h2>
+    <p id="banner-text">All eight worlds of the Vesper Reach are on the chart. The Kestrel flies home by starlight.</p>
+  </div>
 
-<div id="banner" class="hidden">
-  <h1>SYSTEM CHARTED</h1>
-  <p>THE VESPER REACH IS FULLY SURVEYED — FINE FLYING, CAPTAIN</p>
+  <p id="controls-hint">W A S D thrust &amp; turn · SHIFT boost · E scan · drag mouse to orbit · wheel to zoom</p>
+
+  <div id="start-overlay">
+    <h2 id="start-title">STARCHART</h2>
+    <p id="start-story">The Vesper Reach is the last unmapped pocket of the Aurelion system.
+      Eight worlds turn around a young star, and nobody has ever written down what they are.
+      You fly the survey ship <em>Kestrel</em>. Chart every world, mind your fuel,
+      and skim the ringed giant Halo when the tanks run dry.</p>
+    <ul id="start-controls">
+      <li><strong>W / S</strong> — thrust and brake, <strong>A / D</strong> — turn</li>
+      <li><strong>SHIFT</strong> — boost (burns fuel faster)</li>
+      <li><strong>E</strong> — scan the world in range</li>
+      <li><strong>Mouse drag</strong> — orbit camera, <strong>wheel</strong> — zoom</li>
+    </ul>
+    <p id="start-begin">CLICK TO BEGIN THE SURVEY</p>
+  </div>
 </div>
 
 <script src="vendor/three.min.js"></script>

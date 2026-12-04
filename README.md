@@ -4,72 +4,76 @@
 
 # STARCHART — The Kestrel Survey of the Vesper Reach
 
-An original 3D space exploration game built for the make.fun bounty
-["Make the best space exploration game"](https://make.fun/bounty/best-space-exploration-game-20261204-1200).
+An original 3D space exploration game, entered in make.fun's
+["Make the best space exploration game"](https://make.fun/bounty/best-space-exploration-game-20261204-1200) bounty.
 
-You are the pilot of the survey ship **Kestrel**, alone in the Vesper Reach
-with one job: chart every world around the star **Aurelion**. Fly to a
-planet, hold your scan, and log what you find. Each world pays out **DATA**
-and **ALLOYS** and writes its own entry into your discovery log. Thrust
-burns **FUEL** — skim the ringed giant **Halo** to scoop more. Chart all
-eight sites and the Reach is yours.
+The Vesper Reach is the last unmapped pocket of the Aurelion system: eight
+worlds turning around a young star, and nobody has ever written down what
+they are. You fly the survey ship **Kestrel**. Chart every world, fill the
+discovery log, and mind your fuel — the ringed giant **Halo** is the only
+gas station in the Reach.
 
 ## The eight worlds
 
-| World | Kind | What the scan finds |
+| World | Kind | What the scanner finds |
 | --- | --- | --- |
-| Cinder | Lava world | Basalt plains and rivers of fire |
-| Verdance | Garden world | Breathable air, green continents |
-| Pelagia | Ocean world | One endless ocean — and something moving beneath it |
-| Ochre Dunes | Desert world | Buried riverbeds under red, iron-salted sand |
-| Halo | Ringed giant | Banded clouds, an ancient ice ring, free fuel |
-| Frostmere | Ice world | A frozen sea over a warm black ocean |
-| Ember Rift | Volcanic world | Glowing tectonic rifts, rich angry crust |
-| The Pale Anomaly | Anomaly | It reflects the scanner wrong, on purpose |
+| Pyrrhos | lava | Rivers of basalt between black glass plains |
+| Verdance | garden | Continent-spanning forests under a breathable sky |
+| Ochre | desert | Dune seas and a canyon you could lose a fleet in |
+| Pelagia | ocean | One endless ocean — something large moved under the swell |
+| Halo | ringed giant | Scoop its upper clouds to refill the tanks |
+| Frostmere | ice | Fissured ice over a dark, warm, hidden sea |
+| Cindervale | volcanic | Ash fields, lava lakes and rich volcanic ore |
+| Pale Anomaly | anomaly | It is not a planet. It was watching the scanner back. |
 
 ## How to play
 
-Serve the `game/` folder with any static file server (or open it through
-one) and load `game/index.html` in a desktop browser. No build step, no
-network calls — every texture, sound and star is generated in code at
-runtime.
+Open `game/index.html` in a desktop browser (or serve `game/` with any
+static file server) and click to begin the survey.
 
-- **W A S D / arrow keys** — thrust and turn
-- **Shift** — boost (burns fuel faster)
-- **E** — hold to scan a world in range; hold near Halo to scoop fuel
-- **Mouse drag** — orbit the camera · **Mouse wheel** — zoom
+- **W / S** — thrust and brake · **A / D** — turn · **SHIFT** — boost
+- **E** — scan the world in range: hold position while the scan ring closes
+- **Mouse drag** — orbit the camera · **wheel** — zoom
 
-The HUD keeps your DATA, ALLOYS and FUEL in view, the system map tracks
-every orbit with your ship and your charted sites, and the discovery log
-records each world as you chart it. Finish all eight for the
-**SYSTEM CHARTED** banner.
+Scanning a world writes it into the **discovery log** and pays out **DATA**
+and **ALLOYS**. Thrust burns **FUEL**; when the tanks run low, skim Halo —
+passing close over the giant refills them. The HUD carries the resource
+figures, a live system minimap (gold rings mark charted worlds, a white
+ring marks your nearest uncharted target) and a nearest-world readout.
+Chart all eight worlds to raise the **SYSTEM CHARTED** banner.
 
-## Flight notes
+## How it is built
 
-- **Fuel is the real clock.** Boost is fast and thirsty; coast on drift
-  whenever a world is coming to you. An empty tank leaves you drifting,
-  so keep Halo's orbit in reach until it is charted and scoopable.
-- **Order matters a little.** The inner worlds are cheap to reach; save
-  the Pale Anomaly for last — it is the farthest out, the best paid, and
-  the survey only completes with all eight.
-- **Watch the minimap.** Charted worlds gain a gold ring there, your
-  scan target a white one, and the ship marker turns with your heading —
-  it is the fastest way to plan the next leg.
-- **The belt is scenery, not a shortcut.** The rocks between Ochre Dunes
-  and Halo are dense; crossing them is safe, just slow to thread.
+- `game/game.js` — the whole game in one file: a seeded procedural star
+  system (canvas-painted planet surfaces — garden continents, gas bands
+  with a storm spot, lava cracks, ice fissures), a low-poly ship built
+  from primitives with an engine particle trail, keyboard/mouse flight,
+  the scan-and-discover loop, fuel management, a synthesized WebAudio
+  soundscape, the HUD/minimap instruments, and deterministic
+  `?shot=1..4` screenshot modes used to take the pictures in
+  `screenshots/` — real renders of the game itself.
+- `game/index.html` / `game/style.css` — the page and the survey-console
+  styling: resource bar, discovery log, minimap, scan prompt and banner.
+- `game/vendor/three.min.js` — three.js r128, vendored.
+- `main.ts` — the hand-in program: copies `game/` and `screenshots/` to
+  the output directory and writes `dossier.json` with the kit's
+  `buildDossier` (`vendor/makefun-game.ts`, the kit's copy, unchanged).
 
-## Layout
+No build step, no network requests at runtime: every texture is painted
+on a canvas at load and every sound is synthesized in the browser.
 
-- `game/` — the game itself: `index.html`, `style.css`, `game.js`, and the
-  vendored three.js build under `game/vendor/`
-- `screenshots/` — four captures of the running game (cover first)
-- `main.ts` — hands the entry in: copies `game/` and `screenshots/` to the
-  output directory and writes `dossier.json` via the kit's `buildDossier`
-- `vendor/makefun-game.ts` — the make.fun kit library (vendored, unmodified)
+## Checking the hand-in locally
 
-## Screenshots
+With Node 22.18 or newer, from the repository root:
 
-The captures in `screenshots/` are deterministic scenes from the game's
-own photo mode — load `game/index.html?shot=1` … `?shot=4` to see exactly
-what was photographed: the wide survey view, a live scan of Verdance, the
-fuel stop at Halo, and the completed survey at the Pale Anomaly.
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+This writes `out/game`, `out/screenshots` and `out/dossier.json` exactly
+as the grader produces them; a refusal prints the cap the input is past
+and exits non-zero.
+
+## License
+
+MIT — see `LICENSE`.
