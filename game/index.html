@@ -7,56 +7,43 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="scene"></div>
-
+<div id="app"></div>
 <div id="vignette"></div>
-<div id="scan-flash"></div>
+<div id="labels"></div>
 
-<header id="hud-ship" class="panel">
+<section class="panel" id="ship-panel">
   <h1>STARCHART</h1>
-  <p class="sub">SURVEY SHIP <span class="ship-name">KESTREL</span> · VESPER REACH</p>
-  <div class="res-row"><span class="res-label data">◆ DATA</span><span id="res-data" class="res-value">0</span></div>
-  <div class="res-row"><span class="res-label alloys">◆ ALLOYS</span><span id="res-alloys" class="res-value">0</span></div>
-  <div class="res-row fuel-row"><span class="res-label fuel">◆ FUEL</span>
-    <span id="fuel-bar"><span id="fuel-fill"></span></span>
-    <span id="res-fuel" class="res-value">100</span>
+  <p class="sub">SURVEY SHIP <em>KESTREL</em> · VESPER REACH</p>
+  <div class="res"><span class="dot dot-data"></span><span class="res-name">DATA</span><b id="res-data">0</b></div>
+  <div class="res"><span class="dot dot-alloys"></span><span class="res-name">ALLOYS</span><b id="res-alloys">0</b></div>
+  <div class="res res-fuel"><span class="dot dot-fuel"></span><span class="res-name">FUEL</span>
+    <span class="fuelbar"><span id="fuel-fill"></span></span><b id="res-fuel">100</b>
   </div>
-  <p id="speed-readout">VEL 0.0 · DRIFT CALM</p>
-  <p id="controls-hint">W A S D — FLY · E — SCAN · DRAG — ORBIT CAMERA</p>
-</header>
-
-<aside id="hud-chart" class="panel">
-  <p id="sites-counter">SITES CHARTED 0 / 8</p>
-  <canvas id="minimap" width="168" height="168"></canvas>
-  <p class="map-caption">VESPER REACH — SYSTEM MAP</p>
-</aside>
-
-<section id="log-panel" class="panel">
-  <h2>DISCOVERY LOG</h2>
-  <ul id="log-list"></ul>
+  <p class="status" id="status-line">VEL 0.0 · DRIFT CALM</p>
+  <p class="status target-line" id="target-line">NEAREST WORLD —</p>
+  <p class="hint">W A S D — FLY · E — SCAN · DRAG — ORBIT CAMERA · WHEEL — ZOOM</p>
 </section>
 
-<div id="prompt" class="hidden"></div>
-<div id="banner" class="hidden">SYSTEM CHARTED<span class="banner-sub">THE VESPER REACH IS FULLY SURVEYED — FINE FLYING, CAPTAIN</span></div>
-<div id="reticle"></div>
+<section class="panel" id="sys-panel">
+  <h2>SITES CHARTED <b id="sites-count">0 / 8</b></h2>
+  <canvas id="minimap" width="196" height="196"></canvas>
+  <p class="caption">VESPER REACH — SYSTEM MAP</p>
+</section>
 
-<div id="start-overlay">
-  <div class="start-card">
-    <h1>STARCHART</h1>
-    <p class="tagline">The Kestrel Survey of the Vesper Reach</p>
-    <p class="brief">Eight worlds hang around the star Aurelion, and not one of them is on the chart.
-      Fly the survey ship <b>Kestrel</b>, scan every world, skim the ringed giant when your tanks run dry,
-      and bring the Reach home mapped.</p>
-    <ul class="controls">
-      <li><b>W / S</b> or <b>↑ / ↓</b> — thrust &amp; brake</li>
-      <li><b>A / D</b> or <b>← / →</b> — turn the ship</li>
-      <li><b>Shift</b> — boost (burns fuel faster)</li>
-      <li><b>E</b> — scan a world in range · skim the giant for fuel</li>
-      <li><b>Drag mouse</b> — swing the camera · <b>Wheel</b> — zoom</li>
-    </ul>
-    <button id="launch-btn" type="button">LAUNCH SURVEY</button>
-    <p class="fineprint">Thrust drinks fuel. The ringed giant Halo gives it back.</p>
-  </div>
+<section class="panel" id="log-panel">
+  <h2>DISCOVERY LOG</h2>
+  <ul id="log"></ul>
+  <p class="log-empty" id="log-empty">No sites charted yet. Fly to a world and scan it.</p>
+</section>
+
+<div id="prompt" class="hidden">
+  <span class="key">E</span><span id="prompt-text">SCAN</span>
+  <span id="scanbar"><span id="scanfill"></span></span>
+</div>
+
+<div id="banner" class="hidden">
+  <h1>SYSTEM CHARTED</h1>
+  <p>THE VESPER REACH IS FULLY SURVEYED — FINE FLYING, CAPTAIN</p>
 </div>
 
 <script src="vendor/three.min.js"></script>
