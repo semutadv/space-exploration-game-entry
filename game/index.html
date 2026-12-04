@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARCHART — The Kestrel Survey of the Vesper Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="vignette"></div>
+<div id="scan-flash"></div>
+
+<header id="hud-ship" class="panel">
+  <h1>STARCHART</h1>
+  <p class="sub">SURVEY SHIP <span class="ship-name">KESTREL</span> · VESPER REACH</p>
+  <div class="res-row"><span class="res-label data">◆ DATA</span><span id="res-data" class="res-value">0</span></div>
+  <div class="res-row"><span class="res-label alloys">◆ ALLOYS</span><span id="res-alloys" class="res-value">0</span></div>
+  <div class="res-row fuel-row"><span class="res-label fuel">◆ FUEL</span>
+    <span id="fuel-bar"><span id="fuel-fill"></span></span>
+    <span id="res-fuel" class="res-value">100</span>
+  </div>
+  <p id="speed-readout">VEL 0.0 · DRIFT CALM</p>
+  <p id="controls-hint">W A S D — FLY · E — SCAN · DRAG — ORBIT CAMERA</p>
+</header>
+
+<aside id="hud-chart" class="panel">
+  <p id="sites-counter">SITES CHARTED 0 / 8</p>
+  <canvas id="minimap" width="168" height="168"></canvas>
+  <p class="map-caption">VESPER REACH — SYSTEM MAP</p>
+</aside>
+
+<section id="log-panel" class="panel">
+  <h2>DISCOVERY LOG</h2>
+  <ul id="log-list"></ul>
+</section>
+
+<div id="prompt" class="hidden"></div>
+<div id="banner" class="hidden">SYSTEM CHARTED<span class="banner-sub">THE VESPER REACH IS FULLY SURVEYED — FINE FLYING, CAPTAIN</span></div>
+<div id="reticle"></div>
+
+<div id="start-overlay">
+  <div class="start-card">
+    <h1>STARCHART</h1>
+    <p class="tagline">The Kestrel Survey of the Vesper Reach</p>
+    <p class="brief">Eight worlds hang around the star Aurelion, and not one of them is on the chart.
+      Fly the survey ship <b>Kestrel</b>, scan every world, skim the ringed giant when your tanks run dry,
+      and bring the Reach home mapped.</p>
+    <ul class="controls">
+      <li><b>W / S</b> or <b>↑ / ↓</b> — thrust &amp; brake</li>
+      <li><b>A / D</b> or <b>← / →</b> — turn the ship</li>
+      <li><b>Shift</b> — boost (burns fuel faster)</li>
+      <li><b>E</b> — scan a world in range · skim the giant for fuel</li>
+      <li><b>Drag mouse</b> — swing the camera · <b>Wheel</b> — zoom</li>
+    </ul>
+    <button id="launch-btn" type="button">LAUNCH SURVEY</button>
+    <p class="fineprint">Thrust drinks fuel. The ringed giant Halo gives it back.</p>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
